@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  postgres_fauzanzianulhaq:
+    image: postgres:15
+    container_name: postgres_fauzanzianulhaq
+    env_file:
+      - .env
+    ports:
+      - "44013:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  pgadmin_fauzanzianulhaq:
+    image: dpage/pgadmin4
+    container_name: pgadmin_fauzanzianulhaq
+    env_file:
+      - .env
+    ports:
+      - "22013:80"   # nanti kita ganti jadi 44XXX (tiga digit akhir NIM)
+    depends_on:
+      - postgres_fauzanzianulhaq
+    restart: unless-stopped
+
+volumes:
+  pgdata:
